@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShopNest </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="login-page">
+  <div id="login-box">
+    <h2>Login to ShopNest</h2>
+    <input type="text" id="username" placeholder="Enter username" required>
+    <input type="password" id="password" placeholder="Enter password" required>
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="app" style="display:none;">
+  <header>
+    <h1>ShopNest</h1>
+    <nav>
+      <button onclick="showSection('gallery')">Home</button>
+      <button onclick="filterProducts('all')">All</button>
+      <button onclick="filterProducts('clothing')">Clothing</button>
+      <button onclick="filterProducts('electronics')">Electronics</button>
+      <button onclick="filterProducts('accessories')">Accessories</button>
+      <button id="cart-btn" onclick="showSection('cart')">Cart 🛒 (<span id="cart-count">0</span>)</button>
+      <button id="orders-btn" onclick="showSection('orders')">My Orders</button>
+      <button id="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <!-- Product Gallery -->
+  <section id="gallery" class="gallery"></section>
+
+  <!-- Cart -->
+  <section id="cart-page">
+    <h2>Your Cart</h2>
+    <table id="cart-table">
+      <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th>Action</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h3 id="cart-total">Total: ₹0</h3>
+    <h3>Checkout</h3>
+    <form id="checkout-form">
+      <input type="text" id="cust-name" placeholder="Full Name" required>
+      <textarea id="cust-address" placeholder="Address" required></textarea>
+      <button type="submit">Place Order</button>
+    </form>
+  </section>
+
+  <!-- Orders -->
+  <section id="orders-page">
+    <h2>My Orders</h2>
+    <div id="orders-list"></div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
